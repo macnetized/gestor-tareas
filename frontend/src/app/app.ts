@@ -1,15 +1,18 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { Tarea } from './tarea.model';
 import { TareaForm } from './tarea-form/tarea-form';
 import { TareaList } from './tarea-list/tarea-list';
+import { Login } from './login/login';
+import { AuthService } from './auth.service';
 
 @Component({
-  imports: [TareaForm, TareaList],
+  imports: [TareaForm, TareaList, Login],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly auth = inject(AuthService);
   protected readonly title = signal('frontend');
   protected readonly lista = viewChild.required(TareaList);
   protected readonly tareaEditando = signal<Tarea | null>(null);
@@ -40,5 +43,8 @@ export class App {
     if (this.tareaEditando()?.id === id) {
       this.alCancelar();
     }
+  }
+  protected cerrarSesion(): void {
+  this.auth.logout();
   }
 }
