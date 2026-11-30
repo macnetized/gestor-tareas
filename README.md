@@ -39,7 +39,7 @@ También se puede utilizar una instalación local de MySQL 8, siempre que esté 
 Clonar el repositorio desde GitHub:
 
 ```bash
-git clone -b feature/auth-jwt https://github.com/macnetized/gestor-tareas.git
+git clone https://github.com/macnetized/gestor-tareas.git
 ```
 
 Acceder a la carpeta del proyecto:
@@ -48,7 +48,7 @@ Acceder a la carpeta del proyecto:
 cd gestor-tareas
 ```
 
-La rama `feature/auth-jwt` contiene la versión del proyecto con la autenticación y la documentación actualizadas.
+La rama `main` contiene la versión completa y actualizada del proyecto, incluyendo la autenticación y toda la documentación.
 
 ## 2. Configurar la base de datos MySQL
 
